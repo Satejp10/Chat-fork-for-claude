@@ -180,7 +180,8 @@ Never carry secrets, keys, or tokens into the document. Reference them by name.
 
 ### Step 7: Write from the template
 
-Read `assets/fork-template.md` and fill every block. Copy **Block 0 verbatim** —
+Fill every block of the template in the **Template** section at the end of this
+file. Copy **Block 0 verbatim** —
 it is what makes the receiving chat respect the owner tags, the source rule, and
 the pointer instead of skimming past them.
 
@@ -239,7 +240,257 @@ forces a read-back that catches an empty attachment before any work is built on 
 - [ ] Under the token ceiling.
 - [ ] No secrets or PII.
 
-## Reference
+## Template
 
-`assets/fork-template.md` — the fill-in document, including the verbatim Block 0
-and per-block guidance. Read it and follow it exactly.
+The fill-in document, including the verbatim Block 0 and per-block guidance. It
+lives inside this file on purpose, so the skill can never be installed without it.
+Copy everything inside the outer four-backtick fence (not the fence itself), fill
+it, and follow its guidance exactly.
+
+````markdown
+<!--
+================================================================================
+FORK TEMPLATE. This comment block is for YOU (the Claude writing the doc).
+It is NOT part of the output.
+
+1. Fill every [PLACEHOLDER] with real content mined from the thread.
+2. Copy Block 0 VERBATIM. It is what makes the receiving chat honor the owner
+   tags, the source rule, and the recovery pointer instead of skimming them.
+3. Omit any block that is genuinely empty, and name it in the ledger line.
+4. Delete every <!-- GUIDANCE --> comment (including this one) before delivery.
+5. Ceiling: ~12,000 tokens including the appendix. Past that, this is a
+   transcript, not a fork.
+================================================================================
+-->
+
+# FORK: [FORK TITLE — the subtopic, not the parent's title]
+
+**ID:** FK-[slug]-[NNN] · **Date:** [YYYY-MM-DD]
+**Parent chat:** "[EXACT parent chat title]"
+**Fork point:** [where in the parent this forks from]
+**Purpose of this fork:** [the one thing this new chat is for]
+**Scope:** [standalone chat | project "[NAME]"] — this fork must stay in the same
+scope, or the recovery pointer in Block 9 cannot reach the parent.
+**Blocks omitted as empty:** [none | Block 4, Block 5]
+
+> **Pointer warning.** Block 9 depends on the parent chat still existing, being
+> searchable (not incognito), and being in the scope named above. Deleting or
+> moving the parent silently breaks every query below.
+
+---
+
+## Block 0: Read this before you act
+
+<!-- GUIDANCE: COPY VERBATIM. Do not edit, trim, or rephrase. -->
+
+This document is a fork of an earlier conversation. It carries a compressed
+account of that conversation plus the user's own prompts verbatim. It is
+deliberately incomplete — the detail that was cut still lives in the parent chat,
+and Block 9 tells you how to retrieve it.
+
+Read the whole document before responding. Then hold to these five rules for the
+rest of this conversation:
+
+1. **Owner tags are binding.** Every action line is tagged `[USER]` or
+   `[CLAUDE]`. `[USER]` items are the user's own work, reported to you so you know
+   the state of the project. They are not your tasks. Do not do them, do not offer
+   to do them, and never describe them as done. If you find an action line with no
+   owner tag, stop and ask who owns it rather than assuming it is yours.
+
+2. **The summary is compressed, so do not treat it as complete.** Where this
+   document is thin and the answer matters, run the matching query from Block 9
+   against the parent chat before answering.
+
+3. **If a Block 9 query returns nothing, say so.** Do not reconstruct the missing
+   detail from the summary and present it as recovered. A stated gap is useful; a
+   confident guess is not.
+
+4. **Sources in Block 8 are a record, not a reading list.** Do not re-fetch them.
+   The findings are already written down. Fetch only if this fork specifically
+   needs data newer than the date recorded beside the URL.
+
+5. **Confirm the environment in Block 7 before doing work that depends on it.** If
+   a listed skill, connector, or plugin is unavailable here, say so out loud. Do
+   not silently substitute a weaker tool — the output would look continuous with
+   the parent's work while quietly not being.
+
+---
+
+## Block 1: What this is
+
+<!-- GUIDANCE: One sentence on the overall work, then 2-4 sentences on what this
+     fork specifically is chasing and why it earned its own chat. -->
+
+**The work:** [one sentence — what the overall project or topic is].
+
+**This fork:** [what this fork is exploring, and why it was split out].
+
+**Constraints that still apply:** [hard limits carried over from the parent].
+
+**What this fork must NOT become:** [the scope creep being pre-empted].
+
+---
+
+## Block 2: Background from the parent
+
+<!-- GUIDANCE: The compressed summary. Everything the new chat needs to understand
+     the fork point. Conclusions, not narrative. Anything you compress hard here
+     should get a query in Block 9. -->
+
+[Condensed account of the parent conversation up to the fork point. Cover what
+was established, what was built, and where things stood. Keep it to conclusions
+and current state — the reasoning that produced them is recoverable via Block 9.]
+
+---
+
+## Block 3: Decisions locked
+
+<!-- GUIDANCE: Only decisions that still bind after the fork point. Each one
+     needs its reason, or it cannot survive a situation its author did not
+     foresee. Name rejected alternatives so they are not re-proposed. -->
+
+- **[Decision]**, because [reason]. (Rejected [alternative] because [reason].)
+- **[Decision]**, because [reason].
+
+---
+
+## Block 4: Dead ends
+
+<!-- GUIDANCE: Approaches already tried and abandoned, with the reason. Include
+     verbatim error text in backticks where it exists. Omit this block if the
+     parent genuinely produced none, and say so in the ledger line. -->
+
+- **[Approach]** — abandoned because [reason]. [`verbatim error, if any`]
+
+---
+
+## Block 5: Open questions
+
+<!-- GUIDANCE: Unresolved things the new chat will hit. Distinguish "undecided"
+     from "unknown" — they need different next moves. -->
+
+- [Question]. Status: [undecided by user | unknown, needs research].
+
+---
+
+## Block 6: Division of labor
+
+<!-- GUIDANCE: THE most defect-prone block. Every line starts with an owner tag.
+     Actorless phrasing ("tests to run", "needs pushing") is banned — it reads to
+     the next chat as its own work. -->
+
+### `[USER]` — the user's own work. Do not do. Do not offer. Never report as done.
+
+- `[USER]` [action, phrased with the user as the actor]. Status: [NOT DONE | IN PROGRESS | DONE YYYY-MM-DD].
+- `[USER]` [action]. Status: [status]. [Why it can only be theirs, if not obvious.]
+
+### `[CLAUDE]` — this chat's work
+
+- `[CLAUDE]` [action].
+- `[CLAUDE]` [action].
+
+---
+
+## Block 7: Environment used (verify before proceeding)
+
+<!-- GUIDANCE: A dependency check, not a credit list. Only list what the work
+     actually depended on. -->
+
+- **Skills:** [names, or "none"].
+- **Connectors / MCP:** [names and any permission notes, or "none"].
+- **Plugins:** [names, or "none"].
+- **Secrets referenced (names only):** [e.g. `SERVICE_API_KEY` — value not in this doc].
+
+If any of the above is unavailable in this chat, say so before proceeding. Do not
+silently substitute a different tool.
+
+---
+
+## Block 8: Sources (record only — do not re-fetch)
+
+<!-- GUIDANCE: URL, what was taken from it, date read. The date is what makes the
+     exception workable. -->
+
+- [URL] — [what was taken from it]. Read [YYYY-MM-DD].
+- [URL] — [what was taken from it]. Read [YYYY-MM-DD].
+
+These are recorded findings, not a reading list. Re-fetch **only** if this fork
+needs data newer than the date beside the URL.
+
+---
+
+## Block 9: Recovery pointer
+
+<!-- GUIDANCE: The load-bearing block. Every query must be built from distinctive
+     words that ACTUALLY APPEARED in the parent chat — proper nouns, file names,
+     error strings, tool names, the user's own shorthand. Queries written in your
+     summarizing vocabulary retrieve nothing. Write one query for every topic you
+     compressed hard or dropped. -->
+
+The parent chat "[EXACT parent chat title]" is still open. To recover detail this
+document compressed, search past chats using these queries:
+
+| If you need | Search the parent for |
+|---|---|
+| [topic compressed in Block 2] | `[exact distinctive terms from the parent]` |
+| [why a decision went that way] | `[exact distinctive terms]` |
+| [detail behind a dead end] | `[exact distinctive terms]` |
+
+If a query returns nothing, say so. Do not fill the gap from this document.
+
+---
+
+## Block 10: First action
+
+<!-- GUIDANCE: EXACTLY ONE action, with an owner tag and acceptance criteria. -->
+
+`[CLAUDE]` **Next action:** [one specific task].
+
+**Acceptance criteria:**
+- [Checkable condition, and how to know it holds.]
+- [Checkable condition.]
+
+---
+
+## Appendix A: The user's prompts, verbatim
+
+<!-- GUIDANCE: Exact quotes, unedited, typos preserved, in original order. No
+     paraphrase, no invention, no tidying. Bare acknowledgments are excluded.
+     Bracketed notes are yours and go OUTSIDE the quoted text. -->
+
+Reproduced exactly as sent. Where these conflict with the summary above, **these
+win** — the summary is an interpretation, these are the record.
+
+**[1]** [YYYY-MM-DD]
+> [verbatim prompt]
+
+**[2]** [YYYY-MM-DD]
+> [verbatim prompt]
+
+**[3]** [YYYY-MM-DD]
+> [verbatim prompt]
+
+*[N acknowledgment-only messages omitted.]*
+
+---
+
+## How to start the new chat
+
+<!-- GUIDANCE: Keep verbatim. The prompt is typed in the composer, NOT pasted as
+     part of this document. That is the point: a long paste can convert into a
+     "pasted text" attachment, leaving the message body empty, and a bare
+     attachment carries no request. The typed prompt survives that conversion and
+     forces the read-back that catches an empty attachment. -->
+
+Type this in the composer, then paste or attach this document:
+
+```
+This is a fork of an earlier chat. The attached document is the context.
+Read all of it, follow Block 0, and before doing any work state back the fork's
+purpose and the first action so I know it arrived intact. Do not start work
+until I confirm.
+```
+
+If the new chat cannot state the purpose and first action back, the document did
+not arrive — re-send it as an uploaded `.md` file rather than a paste.
+````

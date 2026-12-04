@@ -55,8 +55,8 @@ skipped.
 
 These are personal skills for Claude.ai (and Claude Code, for `code-handoff`).
 
-1. Download the skill folder you want (`fork-chat/` or `code-handoff/`), keeping
-   its `SKILL.md` and `assets/` together.
+1. Download the skill folder you want (`fork-chat/` or `code-handoff/`). For
+   `code-handoff`, keep its `SKILL.md` and `assets/` together.
 2. Add it as a skill:
    - **Claude.ai** — Settings → Capabilities → Skills → upload the folder (zip it
      first if upload expects an archive).
@@ -65,8 +65,9 @@ These are personal skills for Claude.ai (and Claude Code, for `code-handoff`).
 3. Invoke by name, or just ask: *"fork this chat"*, *"hand this off to Claude
    Code"*.
 
-Both are self-contained: a `SKILL.md` plus one template in `assets/`. No scripts,
-no dependencies.
+Both are self-contained. `fork-chat` is a single `SKILL.md` with its template
+built in, so it can't be installed without it. `code-handoff` is a `SKILL.md` plus
+one template in `assets/`. No scripts, no dependencies.
 
 ## Using them
 
